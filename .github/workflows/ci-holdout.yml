@@ -9,7 +9,9 @@ permissions:
 
 jobs:
   verify-pr:
-    name: 独立裁判（黑盒验收 + 留出集）
+    # job 的 name 就是 PR 上必需检查（required status check）的上下文名，
+    # 分支规则里绑定 verify-pr，切勿改成中文别名，否则规则永远等不到该检查。
+    name: verify-pr
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
