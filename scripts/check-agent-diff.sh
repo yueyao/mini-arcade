@@ -36,7 +36,7 @@ ok "受保护路径检查通过"
 if [[ "${ALLOW_DEPS:-0}" != "1" ]]; then
   for file in $CHANGED; do
     case "$file" in
-      package.json|pnpm-lock.yaml) fail "禁止修改依赖清单：$file（确需变更请设置 ALLOW_DEPS=1）" ;;
+      package.json|pnpm-lock.yaml) fail "禁止修改依赖清单：${file}（确需变更请设置 ALLOW_DEPS=1）" ;;
     esac
   done
 fi
