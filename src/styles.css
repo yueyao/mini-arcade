@@ -1,0 +1,180 @@
+/**
+ * Mini Arcade · 极简响应式 H5 样式（CSS 变量主题切换）。
+ */
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #1f2430;
+  --muted: #6b7280;
+  --accent: #4f6ef7;
+  --accent-strong: #3b56d6;
+  --stage-bg: #eef1fa;
+  --target-ring: #ffffff;
+  --shadow: 0 10px 30px rgba(31, 36, 48, 0.08);
+}
+
+[data-theme='dark'] {
+  --bg: #12141c;
+  --card: #1d2030;
+  --text: #e8eaf2;
+  --muted: #9aa1b5;
+  --accent: #6d8bff;
+  --accent-strong: #8fa5ff;
+  --stage-bg: #161a28;
+  --target-ring: #1d2030;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.card {
+  width: min(92vw, 420px);
+  padding: 20px 20px 24px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.app-header {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.app-subtitle {
+  margin: 2px 0 0;
+  flex-basis: 100%;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.theme-toggle {
+  margin-left: auto;
+  padding: 4px 10px;
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 4px;
+  border-radius: 12px;
+  background: var(--stage-bg);
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-stage {
+  position: relative;
+  height: 230px;
+  border-radius: 14px;
+  background: var(--stage-bg);
+  overflow: hidden;
+}
+
+.target-btn {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  border: 3px solid var(--target-ring);
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: left 0.12s ease, top 0.12s ease, background 0.15s ease;
+}
+
+.target-btn:hover {
+  background: var(--accent-strong);
+}
+
+.target-btn:active {
+  background: var(--accent-strong);
+  box-shadow: 0 0 0 6px rgba(79, 110, 247, 0.25);
+}
+
+.reset-btn {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.reset-btn:hover {
+  background: var(--accent-strong);
+}
+
+@media (max-width: 420px) {
+  .card {
+    padding: 16px 14px 20px;
+  }
+
+  .game-stage {
+    height: 200px;
+  }
+
+  .target-btn {
+    width: 52px;
+    height: 52px;
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "features": [
+    {
+      "id": "score-and-combo",
+      "name": "计分与连击",
+      "files": ["src/core/game-state.ts", "src/ui/app-view.ts"],
+      "testIds": ["score-value", "combo-value", "target-btn"],
+      "coveredBy": ["tests/verify.spec.ts"]
+    },
+    {
+      "id": "best-score",
+      "name": "最高分保持",
+      "files": ["src/core/game-state.ts"],
+      "testIds": ["best-score-value"],
+      "coveredBy": ["tests/verify.spec.ts", "tests/holdout/core-invariants.spec.ts"]
+    },
+    {
+      "id": "reset",
+      "name": "重置对局",
+      "files": ["src/ui/app-view.ts"],
+      "testIds": ["reset-btn"],
+      "coveredBy": ["tests/verify.spec.ts"]
+    },
+    {
+      "id": "theme",
+      "name": "CSS 变量主题切换",
+      "files": ["src/core/game-state.ts", "src/ui/app-view.ts", "src/styles.css"],
+      "testIds": ["theme-toggle"],
+      "coveredBy": []
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+name: ci-holdout
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-pr:
+    name: 独立裁判（黑盒验收 + 留出集）
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: bash scripts/check-agent-diff.sh "origin/${{ github.base_ref }}"
+      - run: bash scripts/verify.sh
+      - run: pnpm exec playwright test tests/holdout
